@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+
+{% block content %}
+<section class="list-page">
+    <h1>{{ title }}</h1>
+
+    <div class="items-list">
+        {% for item in items %}
+        <div class="list-item" data-id="{{ item.id }}">
+            <h2 class="item-title">{{ item.title }}</h2>
+            <p class="item-date">{{ item.date }}</p>
+            <div class="item-preview">
+                {{ item.preview|safe }}
+            </div>
+            {% if request.endpoint == 'experiences' %}
+    <a href="{{ url_for('experience_detail', id=item.id) }}" class="read-more">Read More</a>
+{% elif request.endpoint == 'formations' %}
+    <a href="{{ url_for('formation_detail', id=item.id) }}" class="read-more">Read More</a>
+{% elif request.endpoint == 'projects' %}
+    <a href="{{ url_for('project_detail', id=item.id) }}" class="read-more">Read More</a>
+{% endif %}
+        </div>
+        {% endfor %}
+    </div>
+</section>
+{% endblock %}

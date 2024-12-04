@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+
+{% block content %}
+<section class="item-detail">
+    <h1>{{ item.title }}</h1>
+    <p class="item-date">{{ item.date }}</p>
+
+    <div class="item-content">
+        {{ item.content|safe }}
+    </div>
+
+    <div class="metadata">
+        {% for key, value in item.metadata.items() if key not in ['title', 'date', 'content'] %}
+        <p><strong>{{ key|title }}:</strong> {{ value }}</p>
+        {% endfor %}
+    </div>
+
+    {% if section %}
+<a href="{{ url_for(section) }}" class="back-link">Back to {{ section|title }}</a>
+{% endif %}
+</section>
+{% endblock %}

@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+
+{% block content %}
+<section class="resume">
+    <h1>Your Name</h1>
+    <h2>Data Engineer</h2>
+
+    <div class="summary">
+        <p>
+            Passionate and innovative Data Engineer with expertise in building scalable 
+            data pipelines, machine learning solutions, and cloud infrastructure. 
+            Dedicated to transforming complex data challenges into actionable insights.
+        </p>
+    </div>
+
+    <div class="contact-info">
+        <p>Email: your.email@example.com</p>
+        <p>LinkedIn: /in/yourprofile</p>
+        <p>GitHub: github.com/yourusername</p>
+    </div>
+
+    <div class="quick-links">
+        <a href="{{ url_for('experiences') }}" class="btn">View Experiences</a>
+        <a href="{{ url_for('projects') }}" class="btn">See Projects</a>
+    </div>
+</section>
+{% endblock %}
