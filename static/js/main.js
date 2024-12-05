@@ -1,28 +1,14 @@
 document.addEventListener('DOMContentLoaded', () => {
-    // Select all expandable items
-    const expandableItems = document.querySelectorAll('.expandable-item');
-
-    expandableItems.forEach(item => {
-        const header = item.querySelector('.item-header');
-        const toggleButton = item.querySelector('.toggle-details');
-        const toggleIcon = item.querySelector('.toggle-icon');
-        const content = item.querySelector('.item-content');
-
-        // By default, items are expanded
-        content.style.display = 'block';
-        toggleIcon.textContent = '?';
-
-        // Toggle functionality
-        header.addEventListener('click', () => {
-            if (content.style.display === 'none') {
-                // Expand
-                content.style.display = 'block';
-                toggleIcon.textContent = '?';
-            } else {
-                // Collapse
-                content.style.display = 'none';
-                toggleIcon.textContent = '?';
-            }
+    // Add click event to item headers to toggle expansion
+    const itemHeaders = document.querySelectorAll('.list-item .item-header');
+    
+    itemHeaders.forEach(header => {
+        header.addEventListener('click', (event) => {
+            // Find the parent list-item
+            const listItem = event.currentTarget.closest('.list-item');
+            
+            // Toggle the expanded class
+            listItem.classList.toggle('expanded');
         });
     });
 });

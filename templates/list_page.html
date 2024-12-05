@@ -6,24 +6,32 @@
 
     <div class="items-list">
         {% for item in items %}
-        <div class="list-item expandable-item" data-id="{{ item.id }}">
+        <div class="list-item expanded" data-id="{{ item.id }}">
             <div class="item-header">
                 <h2 class="item-title">{{ item.title }}</h2>
-                <p class="item-date">{{ item.date }}</p>
-                <button class="toggle-details">
-                    <span class="toggle-icon">?</span>
-                </button>
+                <div class="item-metadata">
+                    {% if item.metadata.company %}
+                        <p><strong>Company:</strong> {{ item.metadata.company }}</p>
+                    {% endif %}
+                    {% if item.metadata.institution %}
+                        <p><strong>Institution:</strong> {{ item.metadata.institution }}</p>
+                    {% endif %}
+                    {% if item.metadata.location %}
+                        <p><strong>Location:</strong> {{ item.metadata.location }}</p>
+                    {% endif %}
+                    {% if item.metadata.start_date %}
+                        <p><strong>Start Date:</strong> {{ item.metadata.start_date }}</p>
+                    {% endif %}
+                    {% if item.metadata.end_date %}
+                        <p><strong>End Date:</strong> {{ item.metadata.end_date }}</p>
+                    {% endif %}
+                    {% if item.metadata.technologies %}
+                        <p><strong>Technologies:</strong> {{ item.metadata.technologies|join(', ') }}</p>
+                    {% endif %}
+                </div>
             </div>
             <div class="item-content">
-                <div class="item-preview">
-                    {{ item.preview|safe }}
-                </div>
-                <div class="item-full-content">
-                    {{ item.content|safe }}
-                </div>
-                {% for key, value in item.metadata.items() if key not in ['title', 'date', 'content'] %}
-                <p><strong>{{ key|title }}:</strong> {{ value }}</p>
-                {% endfor %}
+                {{ item.content|safe }}
             </div>
         </div>
         {% endfor %}
