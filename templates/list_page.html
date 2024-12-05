@@ -6,19 +6,25 @@
 
     <div class="items-list">
         {% for item in items %}
-        <div class="list-item" data-id="{{ item.id }}">
-            <h2 class="item-title">{{ item.title }}</h2>
-            <p class="item-date">{{ item.date }}</p>
-            <div class="item-preview">
-                {{ item.preview|safe }}
+        <div class="list-item expandable-item" data-id="{{ item.id }}">
+            <div class="item-header">
+                <h2 class="item-title">{{ item.title }}</h2>
+                <p class="item-date">{{ item.date }}</p>
+                <button class="toggle-details">
+                    <span class="toggle-icon">?</span>
+                </button>
             </div>
-            {% if request.endpoint == 'experiences' %}
-    <a href="{{ url_for('experience_detail', id=item.id) }}" class="read-more">Read More</a>
-{% elif request.endpoint == 'formations' %}
-    <a href="{{ url_for('formation_detail', id=item.id) }}" class="read-more">Read More</a>
-{% elif request.endpoint == 'projects' %}
-    <a href="{{ url_for('project_detail', id=item.id) }}" class="read-more">Read More</a>
-{% endif %}
+            <div class="item-content">
+                <div class="item-preview">
+                    {{ item.preview|safe }}
+                </div>
+                <div class="item-full-content">
+                    {{ item.content|safe }}
+                </div>
+                {% for key, value in item.metadata.items() if key not in ['title', 'date', 'content'] %}
+                <p><strong>{{ key|title }}:</strong> {{ value }}</p>
+                {% endfor %}
+            </div>
         </div>
         {% endfor %}
     </div>
