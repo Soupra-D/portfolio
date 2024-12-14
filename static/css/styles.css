@@ -9,14 +9,99 @@ body {
     font-family: Arial, sans-serif;
     line-height: 1.6;
     color: #333;
-    max-width: 1200px;
+    background-color: #f4f4f4;
+}
+
+/* Content Page Layout */
+.content-page {
+    display: flex;
+    max-width: 1400px;
     margin: 0 auto;
+    background-color: white;
+    box-shadow: 0 0 10px rgba(0,0,0,0.1);
+}
+
+/* Sidebar Styles */
+.sidebar {
+    width: 300px;
+    background-color: #f8f9fa;
+    padding: 20px;
+    border-right: 1px solid #e9ecef;
+}
+
+.sidebar h2 {
+    margin-bottom: 20px;
+    border-bottom: 2px solid #007bff;
+    padding-bottom: 10px;
+}
+
+.list-item-sidebar {
+    cursor: pointer;
+    padding: 10px;
+    margin-bottom: 10px;
+    background-color: #fff;
+    border: 1px solid #e9ecef;
+    transition: background-color 0.3s ease;
+}
+
+.list-item-sidebar:hover {
+    background-color: #f1f3f5;
+}
+
+.list-item-sidebar h3 {
+    margin-bottom: 5px;
+    color: #007bff;
+}
+
+.list-item-sidebar p {
+    margin: 0;
+    font-size: 0.9em;
+    color: #6c757d;
+}
+
+/* Content Details Styles */
+.content-details {
+    flex-grow: 1;
+    padding: 20px;
+    background-color: white;
+}
+
+.item-card {
+    margin-bottom: 30px;
+    border: 1px solid #e9ecef;
+    background-color: #fff;
+}
+
+.item-header {
+    background-color: #007bff;
+    color: white;
+    padding: 15px;
+}
+
+.item-header h2 {
+    margin: 0;
+}
+
+.item-metadata {
+    background-color: #f8f9fa;
+    padding: 15px;
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+}
+
+.item-metadata p {
+    margin: 0;
+    font-size: 0.9em;
+}
+
+.item-content {
     padding: 20px;
 }
 
 /* Header and Navigation */
 header {
-    background-color: #f4f4f4;
+    background-color: #007bff;
     padding: 1rem;
     margin-bottom: 2rem;
 }
@@ -29,77 +114,42 @@ nav {
 
 nav a {
     text-decoration: none;
-    color: #333;
+    color: white;
     font-weight: bold;
     transition: color 0.3s ease;
 }
 
 nav a:hover {
-    color: #666;
+    color: #f8f9fa;
 }
 
-/* Home Page */
-.resume {
-    text-align: center;
+/* Responsive Design */
+@media (max-width: 992px) {
+    .content-page {
+        flex-direction: column;
+    }
+    
+    .sidebar {
+        width: 100%;
+        border-right: none;
+        border-bottom: 1px solid #e9ecef;
+    }
+    
+    .list-item-sidebar {
+        display: inline-block;
+        margin-right: 10px;
+    }
 }
 
-.summary, .contact-info {
-    margin: 20px 0;
+/* Code Blocks */
+pre {
+    background-color: #f4f4f4;
+    padding: 15px;
+    border-radius: 5px;
+    overflow-x: auto;
 }
 
-.quick-links {
-    display: flex;
-    justify-content: center;
-}
-
-/* List Items Styling */
-.list-page .items-list {
-    display: flex;
-    flex-direction: column;
-    gap: 20px;
-}
-
-.list-item {
-    border: 1px solid #e0e0e0;
-    border-radius: 8px;
-    padding: 20px;
-    transition: all 0.3s ease;
-}
-
-.list-item .item-header {
-    cursor: pointer;
-    user-select: none;
-}
-
-.list-item .item-title {
-    margin-bottom: 10px;
-    color: #333;
-}
-
-.list-item .item-metadata {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 10px;
-    margin-bottom: 15px;
-}
-
-.list-item .item-metadata p {
-    margin: 0;
+code {
+    font-family: 'Courier New', Courier, monospace;
     font-size: 0.9em;
-    color: #666;
-}
-
-.list-item .item-content {
-    max-height: 100%;
-    overflow: visible;
-    opacity: 1;
-    transition: max-height 0.3s ease, opacity 0.3s ease;
-}
-
-.list-item:not(.expanded) .item-content {
-    max-height: 0;
-    overflow: hidden;
-    opacity: 0;
-    padding: 0;
-    margin: 0;
 }

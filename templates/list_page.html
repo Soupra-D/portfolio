@@ -1,35 +1,56 @@
 {% extends "base.html" %}
 
 {% block content %}
-<section class="list-page">
-    <h1>{{ title }}</h1>
-
-    <div class="items-list">
-        {% for item in items %}
-        <div class="list-item expanded" data-id="{{ item.id }}">
-            <div class="item-header">
-                <h2 class="item-title">{{ item.title }}</h2>
-                <div class="item-metadata">
-                    {% if item.metadata.company %}
-                        <p><strong>Company:</strong> {{ item.metadata.company }}</p>
-                    {% endif %}
-                    {% if item.metadata.institution %}
-                        <p><strong>Institution:</strong> {{ item.metadata.institution }}</p>
-                    {% endif %}
-                    {% if item.metadata.location %}
-                        <p><strong>Location:</strong> {{ item.metadata.location }}</p>
-                    {% endif %}
-                    {% if item.metadata.start_date %}
-                        <p><strong>Start Date:</strong> {{ item.metadata.start_date }}</p>
-                    {% endif %}
-                    {% if item.metadata.end_date %}
-                        <p><strong>End Date:</strong> {{ item.metadata.end_date }}</p>
-                    {% endif %}
-                    {% if item.metadata.technologies %}
-                        <p><strong>Technologies:</strong> {{ item.metadata.technologies|join(', ') }}</p>
-                    {% endif %}
-                </div>
+<section class="content-page">
+    <div class="sidebar">
+        <h2>{{ title }}</h2>
+        <div class="content-list">
+            {% for item in items %}
+            <div class="list-item-sidebar" data-id="{{ item.id }}">
+                <h3>{{ item.title }}</h3>
+                {% if 'company' in item.metadata %}
+                <p>{{ item.metadata.company }}</p>
+                {% endif %}
+                {% if 'institution' in item.metadata %}
+                <p>{{ item.metadata.institution }}</p>
+                {% endif %}
+                <p>{{ item.date }}</p>
             </div>
+            {% endfor %}
+        </div>
+    </div>
+
+    <div class="content-details">
+        {% for item in items %}
+        <div class="item-card" id="{{ item.id }}">
+            <div class="item-header">
+                <h2>{{ item.title }}</h2>
+            </div>
+
+            <div class="item-metadata">
+                {% if 'company' in item.metadata %}
+                <p><strong>Company:</strong> {{ item.metadata.company }}</p>
+                {% endif %}
+                {% if 'location' in item.metadata %}
+                <p><strong>Location:</strong> {{ item.metadata.location }}</p>
+                {% endif %}
+                {% if 'start_date' in item.metadata %}
+                <p><strong>Start Date:</strong> {{ item.metadata.start_date }}</p>
+                {% endif %}
+                {% if 'end_date' in item.metadata %}
+                <p><strong>End Date:</strong> {{ item.metadata.end_date }}</p>
+                {% endif %}
+                {% if 'institution' in item.metadata %}
+                <p><strong>Institution:</strong> {{ item.metadata.institution }}</p>
+                {% endif %}
+                {% if 'graduation_date' in item.metadata %}
+                <p><strong>Graduation Date:</strong> {{ item.metadata.graduation_date }}</p>
+                {% endif %}
+                {% if 'technologies' in item.metadata %}
+                <p><strong>Technologies:</strong> {{ item.metadata.technologies|join(', ') }}</p>
+                {% endif %}
+            </div>
+
             <div class="item-content">
                 {{ item.content|safe }}
             </div>
