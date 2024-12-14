@@ -25,13 +25,13 @@ As a Senior Data Engineer at TechInnovate Solutions, I played a crucial role in 
 ## Major Achievements
 
 1. **Performance Optimization Project**
-   - Redesigned existing data processing workflows
-   - Reduced data processing time by 40% through strategic optimization
-   - Implemented distributed computing techniques using Kubernetes
+      - Redesigned existing data processing workflows
+      - Reduced data processing time by 40% through strategic optimization
+      - Implemented distributed computing techniques using Kubernetes
 
 2. **Machine Learning Data Preparation**
-   - Created comprehensive data preprocessing pipelines for ML teams
-   - Developed feature engineering libraries that improved model training efficiency
+      - Created comprehensive data preprocessing pipelines for ML teams
+     - Developed feature engineering libraries that improved model training efficiency
 
 ## Technical Stack
 
