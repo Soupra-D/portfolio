@@ -108,4 +108,4 @@ def project_detail(id):
     return render_template('item_detail.html', item=item, section='projects')
 
 if __name__ == '__main__':
-    app.run(debug=True, host='192.168.1.79')
+    app.run(debug=True)
