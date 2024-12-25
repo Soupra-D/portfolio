@@ -1,5 +1,5 @@
 # Project Structure
-portfolio_website/
+portfolio/
 │
 ├── app.py                 # Main Flask application
 ├── config.py              # Configuration file

@@ -1,27 +1,49 @@
 {% extends "base.html" %}
 
 {% block content %}
-<section class="resume">
-    <h1>Your Name</h1>
-    <h2>Data Engineer</h2>
-
-    <div class="summary">
-        <p>
-            Passionate and innovative Data Engineer with expertise in building scalable 
-            data pipelines, machine learning solutions, and cloud infrastructure. 
-            Dedicated to transforming complex data challenges into actionable insights.
-        </p>
+<div class="hero-section">
+    <div class="hero-content">
+        <h1 class="hero-title">{{ TRANSLATIONS[current_language].get('hero_title', 'Hello, I am [Your Name]') }}</h1>
+        <p class="hero-subtitle">{{ TRANSLATIONS[current_language].get('hero_subtitle', 'Full Stack Developer') }}</p>
+        <div class="hero-cta">
+            <a href="{{ url_for('projects') }}" class="primary-btn">{{ TRANSLATIONS[current_language].get('view_projects', 'View Projects') }}</a>
+            <a href="{{ url_for('experiences') }}" class="secondary-btn">{{ TRANSLATIONS[current_language].get('about_me', 'My Expreiences') }}</a>
+        </div>
     </div>
+</div>
 
-    <div class="contact-info">
-        <p>Email: your.email@example.com</p>
-        <p>LinkedIn: /in/yourprofile</p>
-        <p>GitHub: github.com/yourusername</p>
+<div class="featured-section">
+    <div class="section-grid">
+        <div class="feature-card">
+            <div class="feature-icon">💻</div>
+            <h3>{{ TRANSLATIONS[current_language].get('development', 'Development') }}</h3>
+            <p>{{ TRANSLATIONS[current_language].get('dev_description', 'Full stack development with modern technologies') }}</p>
+        </div>
+        <div class="feature-card">
+            <div class="feature-icon">🎨</div>
+            <h3>{{ TRANSLATIONS[current_language].get('design', 'Design') }}</h3>
+            <p>{{ TRANSLATIONS[current_language].get('design_description', 'Clean and intuitive user interfaces') }}</p>
+        </div>
+        <div class="feature-card">
+            <div class="feature-icon">🚀</div>
+            <h3>{{ TRANSLATIONS[current_language].get('innovation', 'Innovation') }}</h3>
+            <p>{{ TRANSLATIONS[current_language].get('innovation_description', 'Creative solutions to complex problems') }}</p>
+        </div>
     </div>
+</div>
 
-    <div class="quick-links">
-        <a href="{{ url_for('experiences') }}" class="btn">View Experiences</a>
-        <a href="{{ url_for('projects') }}" class="btn">See Projects</a>
+<div class="stats-section">
+    <div class="stat-item">
+        <span class="stat-number">5+</span>
+        <span class="stat-label">{{ TRANSLATIONS[current_language].get('years_experience', 'Years Experience') }}</span>
     </div>
-</section>
+    <div class="stat-item">
+        <span class="stat-number">50+</span>
+        <span class="stat-label">{{ TRANSLATIONS[current_language].get('projects_completed', 'Projects Completed') }}</span>
+    </div>
+    <div class="stat-item">
+        <span class="stat-number">20+</span>
+        <span class="stat-label">{{ TRANSLATIONS[current_language].get('happy_clients', 'Happy Clients') }}</span>
+    </div>
+</div>
 {% endblock %}
