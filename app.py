@@ -7,7 +7,7 @@ from config import Config
 
 app = Flask(__name__)
 app.config.from_object(Config)
-# app.secret_key = 'your-secret-key'  # Make sure to set this securely in production
+app.secret_key = '24cebbd1-0277-4baa-bf81-5d7525716324'  # Make sure to set this securely in production
 
 SUPPORTED_LANGUAGES = ['en', 'fr']
 DEFAULT_LANGUAGE = 'en'
@@ -17,38 +17,38 @@ TRANSLATIONS = {
             'nav_experiences': 'Experiences',
             'nav_formations': 'Formations',
             'nav_projects': 'Projects',
-            'hero_title': 'Hello, I am [Your Name]',
-            'hero_subtitle': 'Full Stack Developer',
+            'me_title': 'Hello, I am Danaradj',
+            'me_subtitle': 'Data Engineer',
             'view_projects': 'View Projects',
             'about_me': 'About Me',
             'development': 'Development',
-            'dev_description': 'Full stack development with modern technologies',
+            'dev_description': 'Data Engineer working with modern technologies',
             'design': 'Design',
-            'design_description': 'Clean and intuitive user interfaces',
+            'design_description': 'Simple & Effective',
             'innovation': 'Innovation',
-            'innovation_description': 'Creative solutions to complex problems',
-            'years_experience': 'Years Experience',
-            'projects_completed': 'Projects Completed',
-            'happy_clients': 'Happy Clients'
+            'innovation_description': 'Up to date with the latest tools and trends',
+            #'years_experience': 'Years Experience',
+            #'projects_completed': 'Projects Completed',
+            #'happy_clients': 'Happy Clients'
         },
         'fr': {
             'nav_home': 'Accueil',
             'nav_experiences': 'Expériences',
             'nav_formations': 'Formations',
             'nav_projects': 'Projets',
-            'hero_title': 'Bonjour, Je suis [Votre Nom]',
-            'hero_subtitle': 'Développeur Full Stack',
+            'me_title': 'Bonjour, Je suis Danaradj',
+            'me_subtitle': 'Ingénieur Data',
             'view_projects': 'Voir les Projets',
             'about_me': 'Mes Experiences',
             'development': 'Développement',
-            'dev_description': 'Développement full stack avec technologies modernes',
+            'dev_description': 'Développeur Data travaillant avec des technologies modernes',
             'design': 'Design',
-            'design_description': 'Interfaces utilisateur propres et intuitives',
+            'design_description': 'Interfaces simples et efficasses',
             'innovation': 'Innovation',
-            'innovation_description': 'Solutions créatives aux problèmes complexes',
-            'years_experience': 'Années d\'Expérience',
-            'projects_completed': 'Projets Réalisés',
-            'happy_clients': 'Clients Satisfaits'
+            'innovation_description': 'A jours sur les dernières innovation et tendances',
+            #'years_experience': 'Années d\'Expérience',
+            #'projects_completed': 'Projets Réalisés',
+            #'happy_clients': 'Clients Satisfaits'
         }
     }
 

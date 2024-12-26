@@ -12,5 +12,5 @@ class Config:
     }
 
     # Site metadata
-    SITE_NAME = "Your Name Portfolio"
+    SITE_NAME = "Danaradj S"
     SITE_TAGLINE = "Data Engineer | Portfolio"

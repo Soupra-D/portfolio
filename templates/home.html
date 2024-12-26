@@ -1,11 +1,11 @@
 {% extends "base.html" %}
 
 {% block content %}
-<div class="hero-section">
-    <div class="hero-content">
-        <h1 class="hero-title">{{ TRANSLATIONS[current_language].get('hero_title', 'Hello, I am [Your Name]') }}</h1>
-        <p class="hero-subtitle">{{ TRANSLATIONS[current_language].get('hero_subtitle', 'Full Stack Developer') }}</p>
-        <div class="hero-cta">
+<div class="me-section">
+    <div class="me-content">
+        <h1 class="me-title">{{ TRANSLATIONS[current_language].get('me_title', 'Hello, I am Danaradj') }}</h1>
+        <p class="me-subtitle">{{ TRANSLATIONS[current_language].get('me_subtitle', 'Big Data Engineer') }}</p>
+        <div class="me-cta">
             <a href="{{ url_for('projects') }}" class="primary-btn">{{ TRANSLATIONS[current_language].get('view_projects', 'View Projects') }}</a>
             <a href="{{ url_for('experiences') }}" class="secondary-btn">{{ TRANSLATIONS[current_language].get('about_me', 'My Expreiences') }}</a>
         </div>
@@ -33,7 +33,7 @@
 </div>
 
 <div class="stats-section">
-    <div class="stat-item">
+{#    <div class="stat-item">
         <span class="stat-number">5+</span>
         <span class="stat-label">{{ TRANSLATIONS[current_language].get('years_experience', 'Years Experience') }}</span>
     </div>
@@ -44,6 +44,6 @@
     <div class="stat-item">
         <span class="stat-number">20+</span>
         <span class="stat-label">{{ TRANSLATIONS[current_language].get('happy_clients', 'Happy Clients') }}</span>
-    </div>
+    </div>#}
 </div>
 {% endblock %}
